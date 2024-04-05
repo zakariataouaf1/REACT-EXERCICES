@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./styles/all-articles.module.css";
 import { NavLink } from "react-router-dom";
 
-export default function Todo({ todo, handleDone, handleDelete, handleEdit }) {
+export default function Todo({ todo, handleDone, handleDelete }) {
   return (
     <div className={styles.article}>
       <h3>{todo.name}</h3>

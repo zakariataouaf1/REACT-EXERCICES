@@ -1,4 +1,40 @@
-export const InitialValues = [];
+export const InitialValues = [
+  {
+    id: Date.now() + 1,
+    name: "Do the dishes",
+    description:
+      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quisquamarchitecto illum veritatis, exercitationem ",
+    date: new Date().toLocaleDateString(),
+    completed: false,
+  },
+  {
+    id: Date.now() + 2,
+    name: "Clean the house",
+    description:
+      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quisquamarchitecto illum veritatis, exercitationem ",
+    date: new Date().toLocaleDateString(),
+
+    completed: true,
+  },
+  {
+    id: Date.now() + 3,
+    name: "Make dinner",
+    description:
+      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quisquamarchitecto illum veritatis, exercitationem ",
+    date: new Date().toLocaleDateString(),
+
+    completed: true,
+  },
+  {
+    id: Date.now() + 4,
+    name: "Take out the trash",
+    description:
+      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quisquamarchitecto illum veritatis, exercitationem ",
+    date: new Date().toLocaleDateString(),
+
+    completed: false,
+  },
+];
 
 export default function reducer(state, action) {
   switch (action.type) {
@@ -18,7 +54,7 @@ export default function reducer(state, action) {
       console.log(state, action.payload);
       return state.map((todo) => {
         if (todo.id == action.payload.id) {
-          return action.payload; // Merge the existing todo with the updated properties
+          return action.payload;
         }
         return todo;
       });
