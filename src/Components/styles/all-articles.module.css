@@ -1,0 +1,61 @@
+.articles {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 1000px; /* Set a maximum width for the articles container */
+    margin: 0 auto; /* Center the container horizontally */
+    color: white;
+}
+
+.article {
+    flex: 1 0 calc(33.33% - 20px); /* Let articles grow and shrink, but don't allow them to shrink below their content width */
+    max-width: calc(33.33% - 20px); /* Set a maximum width for each article */
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(19, 19, 20); /* Background color for article */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Box shadow for a subtle effect */
+}
+
+.article h3 {
+    margin-top: 0;
+    color: #fff; /* Text color */
+}
+
+.article p {
+    margin-top: 15px;
+    flex-grow: 1;
+    color: #ccc; /* Text color */
+}
+
+.article span {
+    
+    color: #ccc; /* Text color */
+}
+
+.article button {
+    padding: 10px 10px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.article button:hover {
+    background-color: #0056b3;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 768px) {
+    .articles {
+        max-width: 100%; /* Set maximum width to 100% for smaller screens */
+        padding: 0 20px; /* Add padding to the container for better spacing */
+    }
+    
+    .article {
+        flex: 1 0 calc(50% - 20px); /* Adjust the width of articles to occupy 50% of the container width */
+        max-width: calc(50% - 20px); /* Set a maximum width for each article */
+    }
+}

@@ -6,13 +6,23 @@ export default function reducer(state, action) {
       return [...state, action.payload];
     case "TOGGLE_TODO":
       return state.map((todo) => {
-        if (todo.id === action.payload.id) {
-          return { ...todo, complete: !todo.complete };
+        if (todo.id === action.payload) {
+          return { ...todo, completed: !todo.completed };
         }
         return todo;
       });
     case "DELETE_TODO":
-      return state.filter((todo) => todo.id !== action.payload.id);
+      return state.filter((todo) => todo.id !== action.payload);
+
+    case "EDIT_TODO":
+      console.log(state, action.payload);
+      return state.map((todo) => {
+        if (todo.id == action.payload.id) {
+          return action.payload; // Merge the existing todo with the updated properties
+        }
+        return todo;
+      });
+
     default:
       return state;
   }
